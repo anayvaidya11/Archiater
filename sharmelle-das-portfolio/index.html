@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sharmelle Das — Pre-Med & Public Health</title>
+<meta name="description" content="Sharmelle Das — pre-med student at UNC Chapel Hill, health equity researcher, and founder of Heal for Health NC." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --bg-soft: #f4ede2;
+    --ink: #24201b;
+    --ink-soft: #5c554b;
+    --accent: #7b9e6b;      /* sage green */
+    --accent-deep: #4d6b3f;
+    --line: #e4dccd;
+    --card: #ffffff;
+    --shadow: 0 1px 2px rgba(36,32,27,.04), 0 8px 30px rgba(36,32,27,.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+  a { color: var(--accent-deep); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px);
+    background: rgba(251,248,243,.82);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  nav .brand { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 600; }
+  nav .links { display: flex; gap: 26px; font-size: .93rem; }
+  nav .links a { color: var(--ink-soft); }
+  nav .links a:hover { color: var(--accent-deep); text-decoration: none; }
+  @media (max-width: 620px) { nav .links { display: none; } }
+
+  /* Hero */
+  header.hero { padding: 92px 0 68px; }
+  .hero-eyebrow { color: var(--accent-deep); font-weight: 600; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin: 18px 0 20px; }
+  .hero p.lead { font-size: 1.22rem; color: var(--ink-soft); max-width: 620px; }
+  .hero .cta { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    font-size: .95rem; font-weight: 500; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary { background: var(--accent-deep); color: #fff; box-shadow: var(--shadow); }
+  .btn-primary:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn-ghost:hover { text-decoration: none; border-color: var(--accent); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .sec-label { color: var(--accent-deep); font-weight: 600; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; }
+  section h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 26px; }
+  .about-text p { color: var(--ink-soft); font-size: 1.08rem; max-width: 720px; }
+  .about-text p + p { margin-top: 16px; }
+
+  /* Cards */
+  .grid { display: grid; gap: 18px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 1.18rem; margin-bottom: 4px; }
+  .card .meta { font-size: .85rem; color: var(--accent-deep); font-weight: 500; margin-bottom: 12px; }
+  .card ul { list-style: none; }
+  .card ul li { position: relative; padding-left: 20px; color: var(--ink-soft); font-size: .97rem; margin-bottom: 8px; }
+  .card ul li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* Timeline (education) */
+  .edu-item { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-item .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .edu-item h3 { font-size: 1.2rem; }
+  .edu-item .date { color: var(--ink-soft); font-size: .9rem; white-space: nowrap; }
+  .edu-item p { color: var(--ink-soft); font-size: .98rem; margin-top: 6px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .pill { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: .85rem; color: var(--ink); }
+
+  /* Skills */
+  .skill-group { margin-bottom: 20px; }
+  .skill-group h4 { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+  .tag { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; font-size: .9rem; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 48px 0 60px; text-align: center; }
+  footer h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 12px; }
+  footer p { color: var(--ink-soft); margin-bottom: 22px; }
+  .contact-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; font-size: .98rem; }
+  .fine { margin-top: 40px; font-size: .82rem; color: var(--ink-soft); opacity: .8; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Sharmelle Das</span>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Pre-Med · Public Health · Health Equity</p>
+    <h1>Sharmelle Das</h1>
+    <p class="lead">Pre-med student at UNC Chapel Hill and a health equity researcher working at the intersection of public health, community advocacy, and medicine.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#experience">See my work</a>
+      <a class="btn btn-ghost" href="mailto:sharmelledas27@gmail.com">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <p class="sec-label">About</p>
+    <h2>Hi, I'm Sharmelle.</h2>
+    <div class="about-text">
+      <p>I'm a pre-med student at UNC Chapel Hill drawn to the questions where medicine meets equity — who gets care, who doesn't, and what it takes to close that gap. I founded a statewide nonprofit, contributed to global health research from Cuba to the University of Toronto, and I like building things, whether that's a research meta-analysis in R or control logic on a bench.</p>
+      <p>Outside the lab and the clinic-track coursework, you'll find me competing in Science Olympiad, playing varsity tennis, and running programs that put health resources into the hands of communities that need them most.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="sec-label">Education</p>
+    <h2>Education</h2>
+
+    <div class="edu-item">
+      <div class="top">
+        <h3>University of North Carolina at Chapel Hill</h3>
+        <span class="date">Pre-Med</span>
+      </div>
+      <p>Undergraduate on the pre-medical track, focused on public and community health.</p>
+    </div>
+
+    <div class="edu-item">
+      <div class="top">
+        <h3>Panther Creek H.S. → Raleigh Charter H.S.</h3>
+        <span class="date">Aug 2022 – May 2026</span>
+      </div>
+      <p>Junior Marshall · Science Olympiad Competitor · Varsity Tennis · Founder &amp; President, Heal for Health NC</p>
+      <div class="stats">
+        <span class="pill">Weighted GPA 4.63</span>
+        <span class="pill">SAT 1520</span>
+        <span class="pill">13 AP Courses</span>
+      </div>
+      <p style="margin-top:12px;">AP / College coursework: Calculus AB &amp; BC, Physics I, Chemistry, Biology, Psychology, Environmental Science.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="sec-label">Experience</p>
+    <h2>Where I've Worked</h2>
+    <div class="grid grid-2">
+
+      <div class="card">
+        <h3>Heal for Health NC</h3>
+        <div class="meta">Founder &amp; President · Raleigh, NC · Aug 2022 – Jan 2026</div>
+        <ul>
+          <li>Founded a statewide 501(c)(3) nonprofit addressing healthcare disparities, leading 100+ members.</li>
+          <li>Directed the Mini Medical Book Project — 100+ books for underserved Cuban communities.</li>
+          <li>Ran a Virtual Health Internship for 70+ students and a 300+ card donation for Duke Children's Hospital patients.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>J.U.S.T. Global Fellowship</h3>
+        <div class="meta">Summer Fellow &amp; Health Equity Researcher · Cuba · June 2024</div>
+        <ul>
+          <li>Engaged with Cuban communities through cultural exchange and study of healthcare systems, art, and social justice.</li>
+          <li>Analyzed Cuba's universal healthcare model in a published blog post, focusing on maternal and child health.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>University of Toronto — Chagas Disease Diagnostics</h3>
+        <div class="meta">Quantitative Research Assistant · Remote</div>
+        <ul>
+          <li>Performed a meta-analysis of global Chagas diagnostic accessibility using the WHO framework, identifying cost, infrastructure, and policy barriers affecting vulnerable populations.</li>
+          <li>Screened 200+ studies; extracted and analyzed data in R from 40+ eligible articles.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>East Carolina University — Dept. of Technology Systems</h3>
+        <div class="meta">Mechanical Engineering Intern · Greenville, NC · June 2025</div>
+        <ul>
+          <li>Programmed control logic responding dynamically to fluid-level thresholds in a control simulation.</li>
+          <li>Gained hands-on experience with industrial automation and hardware-software integration.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="sec-label">Projects &amp; Publications</p>
+    <h2>Selected Work</h2>
+    <div class="grid grid-2">
+
+      <div class="card">
+        <h3>Maternal &amp; Child Healthcare in Cuba</h3>
+        <div class="meta">Published Research</div>
+        <ul>
+          <li>Abstract selected for the 2025 Midwest Clinical and Translational Research Meeting.</li>
+          <li>Published in the <em>Journal of Investigative Medicine</em> (2025, Vol. 73, Issue 7, p.148).</li>
+          <li>Mixed-methods research comparing Cuba's universal healthcare model with global health indicators.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>TSA Biotechnology — 4th Place in NC</h3>
+        <div class="meta">2024 Design Competition</div>
+        <ul>
+          <li>Proposed microfiber-pollution remediation via ultrasonic standing-wave acoustic separation paired with hydrolytic enzymes.</li>
+          <li>Researched competing methods (coagulation-flocculation, magnetic seed filtration, advanced oxidation) and authored a design portfolio with data, figures, and citations.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Summer Social Justice Academy</h3>
+        <div class="meta">Youth Advisor · Youth Mentoring Collaborative</div>
+        <ul>
+          <li>Selected as Youth Advisor for the 2024 Academy for demonstrated commitment to social justice.</li>
+          <li>Hosted the <em>Voices for Change</em> podcast and led youth mentoring sessions on advocacy.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Skills &amp; Interests</h3>
+        <div class="meta">What I bring</div>
+        <div class="skill-group">
+          <h4>Technical</h4>
+          <div class="tags">
+            <span class="tag">R (Meta-Analysis)</span>
+            <span class="tag">Statistical Computing</span>
+            <span class="tag">Data Extraction &amp; Cleaning</span>
+            <span class="tag">Arduino &amp; PLC</span>
+            <span class="tag">Acoustophoresis</span>
+            <span class="tag">Bioremediation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Research</h4>
+          <div class="tags">
+            <span class="tag">Global Health Indicators</span>
+            <span class="tag">Literature Review</span>
+            <span class="tag">Journal Publication</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p>Open to research, mentorship, and public-health collaborations.</p>
+    <div class="contact-links">
+      <a href="mailto:sharmelledas27@gmail.com">sharmelledas27@gmail.com</a>
+      <a href="tel:+19199035504">919-903-5504</a>
+      <span style="color:var(--ink-soft)">Cary, NC</span>
+    </div>
+    <p class="fine">© 2026 Sharmelle Das · Built as a personal portfolio.</p>
+  </div>
+</footer>
+
+</body>
+</html>
